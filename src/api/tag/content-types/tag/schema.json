@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": {
+    "singularName": "tag",
+    "pluralName": "tags",
+    "displayName": "tag"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "curso_presencials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::curso-presencial.curso-presencial",
+      "mappedBy": "tags"
+    },
+    "curso_virtuals": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::curso-virtual.curso-virtual",
+      "mappedBy": "tags"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre"
+    },
+    "noticias": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::noticia.noticia",
+      "mappedBy": "tags"
+    }
+  }
+}
