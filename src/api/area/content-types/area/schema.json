@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "areas",
+  "info": {
+    "singularName": "area",
+    "pluralName": "areas",
+    "displayName": "area"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "descripcion": {
+      "type": "blocks"
+    },
+    "capacidad": {
+      "type": "integer"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre"
+    },
+    "activo": {
+      "type": "boolean"
+    },
+    "estado_coworking": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::estado-coworking.estado-coworking",
+      "inversedBy": "areas"
+    }
+  }
+}

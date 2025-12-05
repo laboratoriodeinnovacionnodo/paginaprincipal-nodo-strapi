@@ -496,6 +496,41 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiAreaArea extends Struct.CollectionTypeSchema {
+  collectionName: 'areas';
+  info: {
+    displayName: 'area';
+    pluralName: 'areas';
+    singularName: 'area';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    activo: Schema.Attribute.Boolean;
+    capacidad: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Blocks;
+    estado_coworking: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::estado-coworking.estado-coworking'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::area.area'> &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'nombre'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCursoPresencialCursoPresencial
   extends Struct.CollectionTypeSchema {
   collectionName: 'curso_presencials';
@@ -568,6 +603,38 @@ export interface ApiCursoVirtualCursoVirtual
     tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'>;
     titulo: Schema.Attribute.String;
     turno: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiEstadoCoworkingEstadoCoworking
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'estado_coworkings';
+  info: {
+    displayName: 'estado-coworking';
+    pluralName: 'estado-coworkings';
+    singularName: 'estado-coworking';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    areas: Schema.Attribute.Relation<'oneToMany', 'api::area.area'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::estado-coworking.estado-coworking'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1189,8 +1256,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
+      'api::area.area': ApiAreaArea;
       'api::curso-presencial.curso-presencial': ApiCursoPresencialCursoPresencial;
       'api::curso-virtual.curso-virtual': ApiCursoVirtualCursoVirtual;
+      'api::estado-coworking.estado-coworking': ApiEstadoCoworkingEstadoCoworking;
       'api::global.global': ApiGlobalGlobal;
       'api::noticia.noticia': ApiNoticiaNoticia;
       'api::tag.tag': ApiTagTag;

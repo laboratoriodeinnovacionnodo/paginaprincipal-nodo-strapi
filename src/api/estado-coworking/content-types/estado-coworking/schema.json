@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "estado_coworkings",
+  "info": {
+    "singularName": "estado-coworking",
+    "pluralName": "estado-coworkings",
+    "displayName": "estado-coworking"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "areas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::area.area",
+      "mappedBy": "estado_coworking"
+    }
+  }
+}
